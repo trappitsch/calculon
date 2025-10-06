@@ -1,0 +1,12 @@
+export global Logic {
+    in-out property <string> stack_top: "0.00";
+    in-out property <string> stack_middle: "0.00";
+    in-out property <string> stack_bottom: "0.00";
+    in-out property <string> current_value: "0.00";
+    in-out property <bool> second_layer_active: false;
+    pure callback number_edit(string);
+    pure callback operation(string);
+    pure callback special_button(string);
+    pure callback display_format(string);
+    pure callback angle_mode(string);
+}

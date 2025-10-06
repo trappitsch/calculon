@@ -1,0 +1,101 @@
+import { Const } from "const.slint";
+import { Logic } from "logic.slint";
+import { Palette } from "palette.slint";
+
+import "./fonts/JetBrainsMono-Regular.ttf";
+
+export component NumbText inherits Text {
+    font-family: "JetBrains Mono";
+    font-size: 24px;
+    horizontal-alignment: right;
+    vertical-alignment: center;
+    color: Palette.text;
+}
+
+export component Button inherits Rectangle {
+    in property <string> text;
+    in property <bool> key_enabled: false;
+    callback clicked(string);
+
+    width: Const.button_size;
+    height: self.width;
+
+    border-radius: 5px;
+
+    ta := TouchArea {
+        clicked => {
+            root.clicked(root.text);
+        }
+    }
+
+    background: (ta.pressed || key_enabled) ? Palette.button_on : Palette.button_off;
+
+    Text {
+        text: root.text;
+        font-size: 18px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        color: Palette.text;
+    }
+}
+
+export component NumbButton inherits Button {
+    in property<string> primary;
+    in property<string> secondary;
+    text: (secondary != "" && Logic.second_layer_active) ? secondary : primary;
+    clicked(text) => {
+        Logic.number_edit(text);
+        Logic.second_layer_active = false;
+    }
+}
+
+export component OpButton inherits Button {
+    in property <string> primary;
+    in property<string> secondary: "";
+    text: (secondary != "" && Logic.second_layer_active) ? secondary : primary;
+
+    clicked(text) => {
+        Logic.operation(text);
+        Logic.second_layer_active = false;
+    }
+}
+
+export component SpecialButton inherits Button {
+    in property <string> primary;
+    in property <string> secondary: "";
+    text: (secondary != "" && Logic.second_layer_active) ? secondary : primary;
+    clicked(text) => {
+        Logic.special_button(text);
+        Logic.second_layer_active = false;
+    }
+}
+
+export component SecondaryLayerButton inherits Button {
+    Rectangle {
+        width: 66%;
+        height: 66%;
+        border-radius: parent.border-radius;
+        background: Palette.lavender;
+    }
+    background: Logic.second_layer_active ? Palette.button_on : Palette.button_off;
+    clicked() => {
+        Logic.second_layer_active = !Logic.second_layer_active;
+    }
+}
+
+export component OptionButton inherits Button {
+    property <int> index: 0;
+    in property <[string]> options: [""];
+    callback OptionsCallback(string);
+
+    text: self.options[self.index];
+
+    clicked() => {
+        if (self.index + 1 == options.length) {
+            self.index = 0;
+        } else {
+            self.index += 1;
+        }
+        OptionsCallback(self.text);
+    }
+}

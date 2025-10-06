@@ -1,0 +1,482 @@
+import { Const } from "const.slint";
+import { NumbText, NumbButton, OpButton, SpecialButton, SecondaryLayerButton, OptionButton } from "elements.slint";
+import { Logic } from "logic.slint";
+import { Palette } from "palette.slint";
+
+export { Logic }
+
+export component AppWindow inherits Window {
+    title: "Calculon";
+    height: 664px;
+    width: 370px;
+
+    background: Palette.bg;
+
+    Rectangle {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        background: parent.background;
+    }
+
+    forward-focus: my-key-handler;
+
+    property <bool> key_enabled_tab;
+    property <bool> key_enabled_enter;
+    property <bool> key_enabled_dot;
+    property <bool> key_enabled_e;
+    property <bool> key_enabled_0;
+    property <bool> key_enabled_1;
+    property <bool> key_enabled_2;
+    property <bool> key_enabled_3;
+    property <bool> key_enabled_4;
+    property <bool> key_enabled_5;
+    property <bool> key_enabled_6;
+    property <bool> key_enabled_7;
+    property <bool> key_enabled_8;
+    property <bool> key_enabled_9;
+    property <bool> key_backspace_enabled;
+    property <bool> key_add_enabled;
+    property <bool> key_sub_enabled;
+    property <bool> key_mul_enabled;
+    property <bool> key_div_enabled;
+    property <bool> key_enabled_pm;  // +/-
+    property <bool> key_enabled_power;
+    property <bool> key_enabled_square_root;
+    property <bool> key_enabled_sin;
+    property <bool> key_enabled_cos;
+    property <bool> key_enabled_tan;
+    property <bool> key_enabled_one_over;
+    my-key-handler := FocusScope {
+        key-pressed(event) => {
+            // debug("Key pressed: " + event.text);
+            if (event.text == Key.Tab) {
+                disp_btn.clicked(disp_btn.text);
+                root.key_enabled_tab = true;
+            }
+            if (event.text == Key.Alt) {
+                Logic.second_layer_active = true;
+            }
+            if (event.text == Key.Return) {
+                root.key_enabled_enter = true;
+                Logic.special_button("Enter");
+            }
+            if (event.text == ".") {
+                root.key_enabled_dot = true;
+                Logic.number_edit(".");
+            }
+            if (event.text == "e") {
+                root.key_enabled_e = true;
+                Logic.number_edit("E");
+            }
+            if (event.text == "0") {
+                root.key_enabled_0 = true;
+                Logic.number_edit("0");
+            }
+            if (event.text == "1") {
+                root.key_enabled_1 = true;
+                Logic.number_edit("1");
+            }
+            if (event.text == "2") {
+                root.key_enabled_2 = true;
+                Logic.number_edit("2");
+            }
+            if (event.text == "3") {
+                root.key_enabled_3 = true;
+                Logic.number_edit("3");
+            }
+            if (event.text == "4") {
+                root.key_enabled_4 = true;
+                Logic.number_edit("4");
+            }
+            if (event.text == "5") {
+                root.key_enabled_5 = true;
+                Logic.number_edit("5");
+            }
+            if (event.text == "6") {
+                root.key_enabled_6 = true;
+                Logic.number_edit("6");
+            }
+            if (event.text == "7") {
+                root.key_enabled_7 = true;
+                Logic.number_edit("7");
+            }
+            if (event.text == "8") {
+                root.key_enabled_8 = true;
+                Logic.number_edit("8");
+            }
+            if (event.text == "9") {
+                root.key_enabled_9 = true;
+                Logic.number_edit("9");
+            }
+            if (event.text == Key.Backspace) {
+                root.key_backspace_enabled = true;
+                Logic.special_button("←");
+            }
+            if (event.text == "+") {
+                root.key_add_enabled = true;
+                Logic.operation("+");
+            }
+            if (event.text == "-") {
+                root.key_sub_enabled = true;
+                Logic.operation("-");
+            }
+            if (event.text == "*") {
+                root.key_mul_enabled = true;
+                Logic.operation("*");
+            }
+            if (event.text == "/") {
+                root.key_div_enabled = true;
+                Logic.operation("/");
+            }
+            if (event.text == "p") {
+                root.key_enabled_pm = true;
+                Logic.operation("+/-");
+            }
+            if (event.text == "^") {
+                root.key_enabled_power = true;
+                Logic.operation("yˣ");
+            }
+            if (event.text == "r") {
+                root.key_enabled_square_root = true;
+                Logic.operation("√x");
+            }
+            if (event.text == "s") {
+                root.key_enabled_sin = true;
+                Logic.second_layer_active ? Logic.operation("asin") : Logic.operation("sin");
+            }
+            if (event.text == "c") {
+                root.key_enabled_cos = true;
+                Logic.second_layer_active ? Logic.operation("acos") : Logic.operation("cos");
+            }
+            if (event.text == "t") {
+                root.key_enabled_tan = true;
+                Logic.second_layer_active ? Logic.operation("atan") : Logic.operation("tan");
+            }
+            if (event.text == "o") {
+                root.key_enabled_one_over = true;
+                Logic.operation("1/x");
+            }
+            accept
+        }
+
+        key-released(event) => {
+            if (event.text == Key.Tab) {
+                root.key_enabled_tab = false;
+            }
+            if (event.text == Key.Alt) {
+                Logic.second_layer_active = false;
+            }
+            if (event.text == Key.Return) {
+                root.key_enabled_enter = false;
+            }
+            if (event.text == ".") {
+                root.key_enabled_dot = false;
+            }
+            if (event.text == "e") {
+                root.key_enabled_e = false;
+            }
+            if (event.text == "0") {
+                root.key_enabled_0 = false;
+            }
+            if (event.text == "1") {
+                root.key_enabled_1 = false;
+            }
+            if (event.text == "2") {
+                root.key_enabled_2 = false;
+            }
+            if (event.text == "3") {
+                root.key_enabled_3 = false;
+            }
+            if (event.text == "4") {
+                root.key_enabled_4 = false;
+            }
+            if (event.text == "5") {
+                root.key_enabled_5 = false;
+            }
+            if (event.text == "6") {
+                root.key_enabled_6 = false;
+            }
+            if (event.text == "7") {
+                root.key_enabled_7 = false;
+            }
+            if (event.text == "8") {
+                root.key_enabled_8 = false;
+            }
+            if (event.text == "9") {
+                root.key_enabled_9 = false;
+            }
+            if (event.text == Key.Backspace) {
+                root.key_backspace_enabled = false;
+            }
+            if (event.text == "+") {
+                root.key_add_enabled = false;
+            }
+            if (event.text == "-") {
+                root.key_sub_enabled = false;
+            }
+            if (event.text == "*") {
+                root.key_mul_enabled = false;
+            }
+            if (event.text == "/") {
+                root.key_div_enabled = false;
+            }
+            if (event.text == "p") {
+                root.key_enabled_pm = false;
+            }
+            if (event.text == "^") {
+                root.key_enabled_power = false;
+            }
+            if (event.text == "r") {
+                root.key_enabled_square_root = false;
+            }
+            if (event.text == "s") {
+                root.key_enabled_sin = false;
+            }
+            if (event.text == "c") {
+                root.key_enabled_cos = false;
+            }
+            if (event.text == "t") {
+                root.key_enabled_tan = false;
+            }
+            if (event.text == "o") {
+                root.key_enabled_one_over = false;
+            }
+            accept
+        }
+    }
+
+    GridLayout {
+        spacing: Const.grid_spacing;
+        padding: Const.grid_padding;
+
+        Row {
+            NumbText {
+                colspan: 5;
+                text: Logic.stack_top;
+            }
+        }
+
+        Row {
+            NumbText {
+                colspan: 5;
+                text: Logic.stack_middle;
+            }
+        }
+
+        Row {
+            NumbText {
+                colspan: 5;
+                text: Logic.stack_bottom;
+            }
+        }
+
+        Row {
+            NumbText {
+                colspan: 5;
+                text: Logic.current_value;
+            }
+        }
+
+        // BUTTONS
+
+        Row {
+            OpButton {
+                primary: "x²";
+                // FIXME: Remove
+                // clicked => {
+                //     debug("Height: {0}, Width: {1}", root.height, root.width);
+                // }
+            }
+
+            OpButton {
+                primary: "yˣ";
+                key_enabled: root.key_enabled_power;
+            }
+
+            OpButton {
+                primary: "eˣ";
+                secondary: "10ˣ";
+            }
+
+            OpButton {
+                primary: "LN";
+                secondary: "LOG";
+            }
+
+            OpButton {
+                primary: "1/x";
+                key_enabled: root.key_enabled_one_over;
+            }
+        }
+
+        Row {
+            OpButton {
+                primary: "√x";
+                key_enabled: root.key_enabled_square_root;
+            }
+
+            OpButton {
+                primary: "ˣ√y";
+            }
+
+            OpButton {
+                primary: "sin";
+                secondary: "asin";
+                key_enabled: root.key_enabled_sin;
+            }
+
+            OpButton {
+                primary: "cos";
+                secondary: "acos";
+                key_enabled: root.key_enabled_cos;
+            }
+
+            OpButton {
+                primary: "tan";
+                secondary: "atan";
+                key_enabled: root.key_enabled_tan;
+            }
+        }
+
+        Row {
+            SpecialButton {
+                colspan: 2;
+                width: Const.button_size * 2 + Const.grid_spacing;
+                height: Const.button_size;
+                primary: "Enter";
+                key_enabled: root.key_enabled_enter;
+            }
+
+            OpButton {
+                col: 2;
+                primary: "x↔y";
+            }
+
+            NumbButton {
+                primary: "E";
+                key_enabled: root.key_enabled_e;
+            }
+
+            SpecialButton {
+                primary: "←";
+                secondary: "π";
+                key_enabled: root.key_backspace_enabled;
+            }
+        }
+
+        Row {
+
+            disp_btn := OptionButton {
+                options: ["sci", "num", "hex", "bin"];
+                key_enabled: root.key_enabled_tab;
+                OptionsCallback(t) => {
+                    Logic.display_format(t)
+                }
+            }
+
+            NumbButton {
+                col: 1;
+                primary: "7";
+                key_enabled: root.key_enabled_7;
+            }
+
+            NumbButton {
+                primary: "8";
+                key_enabled: root.key_enabled_8;
+            }
+
+            NumbButton {
+                primary: "9";
+                key_enabled: root.key_enabled_9;
+            }
+
+            OpButton {
+                primary: "/";
+                key_enabled: root.key_div_enabled;
+            }
+        }
+
+        Row {
+            OptionButton {
+                options: ["rad", "deg"];
+                OptionsCallback(t) => {
+                    Logic.angle_mode(t)
+                }
+            }
+
+            NumbButton {
+                col: 1;
+                primary: "4";
+                key_enabled: root.key_enabled_4;
+            }
+
+            NumbButton {
+                primary: "5";
+                key_enabled: root.key_enabled_5;
+            }
+
+            NumbButton {
+                primary: "6";
+                key_enabled: root.key_enabled_6;
+            }
+
+            OpButton {
+                primary: "*";
+                key_enabled: root.key_mul_enabled;
+            }
+        }
+
+        Row {
+            SecondaryLayerButton { }
+
+            NumbButton {
+                col: 1;
+                primary: "1";
+                key_enabled: root.key_enabled_1;
+            }
+
+            NumbButton {
+                primary: "2";
+                key_enabled: root.key_enabled_2;
+            }
+
+            NumbButton {
+                primary: "3";
+                key_enabled: root.key_enabled_3;
+            }
+
+            OpButton {
+                primary: "-";
+                key_enabled: root.key_sub_enabled;
+            }
+        }
+
+        Row {
+            SpecialButton {
+                primary: "C";
+            }
+
+            NumbButton {
+                primary: "0";
+                key_enabled: root.key_enabled_0;
+            }
+
+            NumbButton {
+                primary: ".";
+                key_enabled: root.key_enabled_dot;
+            }
+
+            NumbButton {
+                primary: "+/-";
+                key_enabled: root.key_enabled_pm;
+            }
+
+            OpButton {
+                primary: "+";
+                key_enabled: root.key_add_enabled;
+            }
+        }
+    }
+}
