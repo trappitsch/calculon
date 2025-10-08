@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024"
+     viewBox="0 0 1024 1024"
+     xmlns="http://www.w3.org/2000/svg"
+     role="img"
+     aria-labelledby="title desc">
+  <title id="title">Calculon – RPN Calculator Icon</title>
+  <desc id="desc">Rounded‑square icon in Catppuccin Mocha colors, featuring four keypad buttons and a robot‑eye motif.</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1024" height="1024"
+        rx="204" ry="204"
+        fill="#1E1E2E"/>
+
+  <!-- Inner shadow (subtle) -->
+  <rect x="0" y="0" width="1024" height="1024"
+        rx="204" ry="204"
+        fill="none"
+        stroke="#000000"
+        stroke-opacity="0.15"
+        stroke-width="30"/>
+
+  <!-- Four keypad buttons (HP‑32SII style) -->
+  <g fill="#D9E0EE">
+    <!-- Top‑left -->
+    <rect x="256" y="256" width="140" height="140" rx="20" ry="20"/>
+    <!-- Top‑right -->
+    <rect x="628" y="256" width="140" height="140" rx="20" ry="20"/>
+    <!-- Bottom‑left -->
+    <rect x="256" y="628" width="140" height="140" rx="20" ry="20"/>
+    <!-- Bottom‑right -->
+    <rect x="628" y="628" width="140" height="140" rx="20" ry="20"/>
+  </g>
+
+  <!-- Central robot‑eye (gradient) -->
+  <defs>
+    <radialGradient id="eyeGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%"   stop-color="#F5C2E7"/>
+      <stop offset="100%" stop-color="#F28FAD"/>
+    </radialGradient>
+  </defs>
+  <circle cx="512" cy="512" r="180" fill="url(#eyeGrad)"/>
+
+  <!-- Eye pupil (small black circle) -->
+  <circle cx="512" cy="512" r="60" fill="#000000"/>
+
+  <!-- Optional subtle highlight on the eye -->
+  <ellipse cx="492" cy="492" rx="30" ry="18"
+           fill="#FFFFFF" opacity="0.25"/>
+
+</svg>

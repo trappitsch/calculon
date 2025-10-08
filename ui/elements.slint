@@ -10,6 +10,12 @@ export component NumbText inherits Text {
     horizontal-alignment: right;
     vertical-alignment: center;
     color: Palette.text;
+
+    TouchArea {
+        clicked => {
+            Logic.yank_to_clipboard(root.text);
+        }
+    }
 }
 
 export component Button inherits Rectangle {

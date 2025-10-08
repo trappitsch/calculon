@@ -22,6 +22,7 @@ struct Calculator {
     ui: Weak<AppWindow>,
     stack: Rc<RefCell<Stack>>,
     display: Rc<Display>,
+    clipboard: Rc<RefCell<arboard::Clipboard>>,
 }
 
 impl Calculator {
@@ -29,7 +30,14 @@ impl Calculator {
         let stack = Rc::new(RefCell::new(Stack::default()));
         let display = Rc::new(Display::new(ui.clone(), stack.clone()));
         display.update_from_stack();
-        let mut c = Self { ui, stack, display };
+        let mut c = Self {
+            ui,
+            stack,
+            display,
+            clipboard: Rc::new(RefCell::new(
+                arboard::Clipboard::new().expect("Clipboard should be available"),
+            )),
+        };
         c.init();
         c
     }
@@ -40,6 +48,7 @@ impl Calculator {
         self.on_number_edit();
         self.on_angle_mode();
         self.on_display_format();
+        self.on_yank_to_clipboard();
     }
 
     fn on_operation(&mut self) {
@@ -101,6 +110,18 @@ impl Calculator {
                     display.update_from_stack_curr_value();
                 } else {
                     display.update_from_stack();
+                }
+            });
+    }
+
+    fn on_yank_to_clipboard(&mut self) {
+        let clipboard = Rc::clone(&self.clipboard);
+        self.ui
+            .unwrap()
+            .global::<Logic>()
+            .on_yank_to_clipboard(move |txt| {
+                if let Err(e) = clipboard.borrow_mut().set_text(txt.as_str()) {
+                    eprintln!("Failed to set clipboard text: {e}");
                 }
             });
     }
