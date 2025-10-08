@@ -229,8 +229,8 @@ impl From<SharedString> for SpecialKeys {
 }
 
 /// Enum to hold the state of the x stack value.
-#[derive(Debug, PartialEq)]
-enum StackState {
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub enum StackState {
     Fixed,          // The stack is fixed, current value does not matter.
     ReadyOverwrite, // The value is ready to be overwritten
     Typing,         // We are actively writing to it
@@ -241,7 +241,7 @@ enum StackState {
 pub enum NumberDisplay {
     #[default]
     Scientific9, // Scientific notation with 9 digits after .
-    Number9,     // Number with 9 digits after .
+    Number9, // Number with 9 digits after .
     Hex,
     Bin,
 }
@@ -303,7 +303,6 @@ impl AngleMode {
     }
 }
 
-
 /// Structure to hold the stack of numbers and perform operations on them.
 ///
 /// The x stack can be in different states, see the `StackState` enum for more details.
@@ -328,9 +327,9 @@ impl Default for Stack {
 }
 
 impl Stack {
-    /// Get if stack is in typing mode or not.
-    pub fn is_stack_state_typing(&self) -> bool {
-        self.x_state == StackState::Typing
+    /// Get the current state of the x stack.
+    pub fn get_stack_state(&self) -> StackState {
+        self.x_state
     }
 
     /// Set the angle mode.
@@ -345,10 +344,19 @@ impl Stack {
 
     /// Press the enter button on a stack and turn the x into overwritable
     pub fn enter(&mut self) {
-        if let Ok(x) = self.current_number.get_value() {
-            self.stack.push(x);
+        match self.x_state {
+            StackState::Typing => {
+                if let Ok(x) = self.current_number.get_value() {
+                    self.stack.push(x);
+                }
+                self.x_state = StackState::ReadyOverwrite;
+            }
+            _ => {
+                let x = self.stack.last().unwrap_or(&0.0);
+                self.stack.push(*x);
+                self.x_state = StackState::Fixed;
+            }
         }
-        self.x_state = StackState::ReadyOverwrite;
     }
 
     /// Type a character into the current number of the stack.
@@ -456,7 +464,6 @@ impl Stack {
         self.x_state = StackState::Fixed;
         Ok(())
     }
-
 
     pub fn special_key(&mut self, sk: SpecialKeys) -> Result<()> {
         match sk {

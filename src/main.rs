@@ -79,10 +79,17 @@ impl Calculator {
             .global::<Logic>()
             .on_special_button(move |val| {
                 if stack.borrow_mut().special_key(val.clone().into()).is_ok() {
-                    if val == "π" {
-                        display.update_from_stack();
-                    } else {
-                        display.update_from_stack_curr_value();
+                    let stack_state = stack.borrow().get_stack_state();
+                    match stack_state {
+                        StackState::Fixed => {
+                            display.update_from_stack();
+                        }
+                        StackState::Typing => {
+                            display.update_from_stack_curr_value();
+                        }
+                        StackState::ReadyOverwrite => {
+                            display.update_from_stack_curr_value();
+                        }
                     }
                 }
             });
@@ -106,7 +113,7 @@ impl Calculator {
             .global::<Logic>()
             .on_display_format(move |val| {
                 stack.borrow_mut().set_fmt_display(val.into());
-                if stack.borrow().is_stack_state_typing() {
+                if stack.borrow().get_stack_state() == StackState::Typing {
                     display.update_from_stack_curr_value();
                 } else {
                     display.update_from_stack();
